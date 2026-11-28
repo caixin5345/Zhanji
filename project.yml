@@ -1,0 +1,35 @@
+name: Zhanji
+options:
+  bundleIdPrefix: com.zhanji
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+targets:
+  Zhanji:
+    type: application
+    platform: iOS
+    sources:
+      - path: .
+        excludes:
+          - tools
+          - README.md
+          - .github
+          - project.yml
+          - build
+    info:
+      path: Zhanji/Info.plist
+      properties:
+        CFBundleDisplayName: 战绩
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zhanji.app
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGNING_ALLOWED: "NO"
+        SWIFT_VERSION: "5.0"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_UIUserInterfaceStyle: Automatic
