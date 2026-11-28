@@ -3,6 +3,14 @@ import SwiftUI
 struct TransactionRow: View {
     let item: MoneyTransaction
 
+    private var chineseDateText: String {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "zh_CN")
+        formatter.calendar = Calendar(identifier: .gregorian)
+        formatter.dateFormat = "yyyy年M月d日 HH:mm"
+        return formatter.string(from: item.date)
+    }
+
     var body: some View {
         HStack(spacing: 14) {
             Image(systemName: iconName)
@@ -14,7 +22,7 @@ struct TransactionRow: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(item.title)
                     .font(.headline)
-                Text(item.date.formatted(date: .abbreviated, time: .shortened))
+                Text(chineseDateText)
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

@@ -14,6 +14,7 @@ struct ContentView: View {
     @StateObject private var store = TransactionStore()
     @State private var showingAdd = false
     @State private var editingTransaction: MoneyTransaction?
+    @State private var selectedTransactionID: UUID?
     @State private var showingCustomRange = false
     @State private var period: SummaryPeriod = .month
     @State private var customStart = Calendar.current.date(byAdding: .day, value: -6, to: Date()) ?? Date()
@@ -96,21 +97,43 @@ struct ContentView: View {
                     } else {
                         LazyVStack(spacing: 12) {
                             ForEach(todayTransactions) { item in
-                                TransactionRow(item: item)
-                                    .swipeActions(edge: .leading, allowsFullSwipe: false) {
-                                        Button {
-                                            editingTransaction = item
-                                        } label: {
-                                            Label("修改", systemImage: "pencil")
+                                VStack(alignment: .trailing, spacing: 8) {
+                                    Button {
+                                        withAnimation(.easeInOut(duration: 0.18)) {
+                                            selectedTransactionID = selectedTransactionID == item.id ? nil : item.id
                                         }
-                                        .tint(.indigo)
+                                    } label: {
+                                        TransactionRow(item: item)
+                                    }
+                                    .buttonStyle(.plain)
 
-                                        Button(role: .destructive) {
-                                            store.delete(item)
-                                        } label: {
-                                            Label("删除", systemImage: "trash")
+                                    if selectedTransactionID == item.id {
+                                        HStack(spacing: 10) {
+                                            Button {
+                                                editingTransaction = item
+                                                selectedTransactionID = nil
+                                            } label: {
+                                                Label("修改", systemImage: "pencil")
+                                                    .font(.subheadline.weight(.medium))
+                                                    .foregroundStyle(.indigo)
+                                                    .padding(.horizontal, 14)
+                                                    .padding(.vertical, 8)
+                                                    .background(.indigo.opacity(0.1), in: Capsule())
+                                            }
+
+                                            Button(role: .destructive) {
+                                                store.delete(item)
+                                                selectedTransactionID = nil
+                                            } label: {
+                                                Label("删除", systemImage: "trash")
+                                                    .font(.subheadline.weight(.medium))
+                                                    .padding(.horizontal, 14)
+                                                    .padding(.vertical, 8)
+                                                    .background(.red.opacity(0.1), in: Capsule())
+                                            }
                                         }
                                     }
+                                }
                             }
                         }
                     }
@@ -133,7 +156,9 @@ struct ContentView: View {
             .sheet(isPresented: $showingAdd) {
                 AddTransactionView(store: store)
             }
-            .sheet(item: $editingTransaction) { item in
+            .sheet(item: $editingTransaction, onDismiss: {
+                selectedTransactionID = nil
+            }) { item in
                 AddTransactionView(store: store, transactionToEdit: item)
             }
             .sheet(isPresented: $showingCustomRange) {
