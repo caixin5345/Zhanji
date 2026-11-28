@@ -1,0 +1,20 @@
+# 战绩（Zhanji）
+
+一个简洁的 SwiftUI 记账 App，支持：
+
+- 记录收入与支出
+- 按日期保存交易
+- 今日收入、支出、结余概览
+- 分类选择、删除记录
+- 使用 `UserDefaults` 本地持久化，无需网络或账号
+
+## 运行方式
+
+1. 在 Xcode 15 或更高版本中新建 **iOS App** 项目。
+2. Product Name 填写 `战绩`，Interface 选择 **SwiftUI**，Language 选择 **Swift**。
+3. 删除新项目中自动生成的 Swift 文件，把本目录中的 `ZhanjiApp.swift`、`Models`、`Store`、`Views` 文件夹拖入项目。
+4. 把 `Assets.xcassets/AppIcon.appiconset` 拖入项目的 `Assets.xcassets`，或直接替换同名 AppIcon 集合。
+5. 选择 iOS 17 模拟器运行。
+
+源码使用系统框架，不需要第三方依赖。要导出 IPA，在 Xcode 中选择真机或 Archive 后按常规签名流程导出即可。
+
