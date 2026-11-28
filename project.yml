@@ -9,14 +9,11 @@ targets:
     type: application
     platform: iOS
     sources:
-      - path: .
-        excludes:
-          - .git
-          - tools
-          - README.md
-          - .github
-          - project.yml
-          - build
+      - ZhanjiApp.swift
+      - Models
+      - Store
+      - Views
+      - Assets.xcassets
     info:
       path: Zhanji/Info.plist
       properties:
