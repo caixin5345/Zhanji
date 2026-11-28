@@ -5,7 +5,6 @@ struct AddTransactionView: View {
     @ObservedObject var store: TransactionStore
 
     @State private var type: TransactionType = .expense
-    @State private var title = ""
     @State private var amountText = ""
     @State private var category = "餐饮"
     @State private var date = Date()
@@ -19,7 +18,7 @@ struct AddTransactionView: View {
     }
 
     private var canSave: Bool {
-        !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && (amount ?? 0) > 0
+        (amount ?? 0) > 0
     }
 
     var body: some View {
@@ -47,8 +46,7 @@ struct AddTransactionView: View {
                     }
                 }
 
-                Section("详情") {
-                    TextField("例如：午餐、地铁、工资", text: $title)
+                Section("分类与时间") {
                     Picker("分类", selection: $category) {
                         ForEach(categories, id: \.self) { Text($0) }
                     }
@@ -64,7 +62,7 @@ struct AddTransactionView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("保存") {
                         guard let amount else { return }
-                        store.add(title: title.trimmingCharacters(in: .whitespacesAndNewlines), amount: amount, type: type, category: category, date: date)
+                        store.add(title: category, amount: amount, type: type, category: category, date: date)
                         dismiss()
                     }
                     .disabled(!canSave)

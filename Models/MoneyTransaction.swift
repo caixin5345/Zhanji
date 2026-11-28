@@ -8,8 +8,8 @@ enum TransactionType: String, Codable, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .expense: return "支出"
-        case .income: return "收入"
+        case .expense: return "水下"
+        case .income: return "水上"
         }
     }
 
