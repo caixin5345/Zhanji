@@ -48,6 +48,10 @@ struct ContentView: View {
         store.sortedTransactions.filter { selectedInterval.contains($0.date) }
     }
 
+    private var todayTransactions: [MoneyTransaction] {
+        store.sortedTransactions.filter { Calendar.current.isDateInToday($0.date) }
+    }
+
     private var waterUp: Double {
         periodTransactions.filter { $0.type == .income }.reduce(0) { $0 + $1.amount }
     }
@@ -79,27 +83,20 @@ struct ContentView: View {
                     summaryCard
 
                     HStack {
-                        Text("记录明细")
+                        Text("今日记录")
                             .font(.title3.weight(.bold))
                         Spacer()
-                        Text("共 \(periodTransactions.count) 笔")
+                        Text("共 \(todayTransactions.count) 笔")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
 
-                    if periodTransactions.isEmpty {
+                    if todayTransactions.isEmpty {
                         emptyState
                     } else {
                         LazyVStack(spacing: 12) {
-                            ForEach(periodTransactions) { item in
+                            ForEach(todayTransactions) { item in
                                 TransactionRow(item: item)
-                                    .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-                                        Button(role: .destructive) {
-                                            store.delete(item)
-                                        } label: {
-                                            Label("删除", systemImage: "trash")
-                                        }
-                                    }
                                     .swipeActions(edge: .leading, allowsFullSwipe: false) {
                                         Button {
                                             editingTransaction = item
@@ -107,6 +104,12 @@ struct ContentView: View {
                                             Label("修改", systemImage: "pencil")
                                         }
                                         .tint(.indigo)
+
+                                        Button(role: .destructive) {
+                                            store.delete(item)
+                                        } label: {
+                                            Label("删除", systemImage: "trash")
+                                        }
                                     }
                             }
                         }
@@ -225,7 +228,7 @@ struct ContentView: View {
             Image(systemName: "tray")
                 .font(.system(size: 30))
                 .foregroundStyle(.secondary)
-            Text("这个时间段还没有记录")
+            Text("今天还没有记录")
                 .font(.headline)
             Text("点右上角 +，记下第一笔水上或水下")
                 .font(.subheadline)
