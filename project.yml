@@ -11,6 +11,7 @@ targets:
     sources:
       - path: .
         excludes:
+          - .git
           - tools
           - README.md
           - .github
