@@ -13,6 +13,7 @@ private enum SummaryPeriod: String, CaseIterable, Identifiable {
 struct ContentView: View {
     @StateObject private var store = TransactionStore()
     @State private var showingAdd = false
+    @State private var editingTransaction: MoneyTransaction?
     @State private var showingCustomRange = false
     @State private var period: SummaryPeriod = .month
     @State private var customStart = Calendar.current.date(byAdding: .day, value: -6, to: Date()) ?? Date()
@@ -92,12 +93,20 @@ struct ContentView: View {
                         LazyVStack(spacing: 12) {
                             ForEach(periodTransactions) { item in
                                 TransactionRow(item: item)
-                                    .contextMenu {
+                                    .swipeActions(edge: .trailing, allowsFullSwipe: true) {
                                         Button(role: .destructive) {
                                             store.delete(item)
                                         } label: {
                                             Label("删除", systemImage: "trash")
                                         }
+                                    }
+                                    .swipeActions(edge: .leading, allowsFullSwipe: false) {
+                                        Button {
+                                            editingTransaction = item
+                                        } label: {
+                                            Label("修改", systemImage: "pencil")
+                                        }
+                                        .tint(.indigo)
                                     }
                             }
                         }
@@ -120,6 +129,9 @@ struct ContentView: View {
             }
             .sheet(isPresented: $showingAdd) {
                 AddTransactionView(store: store)
+            }
+            .sheet(item: $editingTransaction) { item in
+                AddTransactionView(store: store, transactionToEdit: item)
             }
             .sheet(isPresented: $showingCustomRange) {
                 customRangeSheet
@@ -160,7 +172,7 @@ struct ContentView: View {
         VStack(alignment: .leading, spacing: 18) {
             HStack {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("\(periodTitle) · 水上减水下")
+                    Text(periodTitle)
                         .font(.subheadline)
                         .foregroundStyle(.white.opacity(0.76))
                     Text(formatMoney(waterUp - waterDown))

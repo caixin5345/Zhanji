@@ -14,7 +14,7 @@ struct TransactionRow: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(item.title)
                     .font(.headline)
-                Text("\(item.category) · \(item.date.formatted(date: .omitted, time: .shortened))")
+                Text(item.date.formatted(date: .abbreviated, time: .shortened))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -28,14 +28,7 @@ struct TransactionRow: View {
     }
 
     private var iconName: String {
-        switch item.category {
-        case "餐饮": return "fork.knife"
-        case "交通": return "car.fill"
-        case "购物": return "bag.fill"
-        case "居住": return "house.fill"
-        case "工资": return "briefcase.fill"
-        default: return item.type.symbol
-        }
+        item.type.symbol
     }
 
     private var iconColor: Color {

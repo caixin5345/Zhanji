@@ -34,6 +34,16 @@ final class TransactionStore: ObservableObject {
         save()
     }
 
+    func update(_ item: MoneyTransaction, title: String, amount: Double, type: TransactionType, category: String, date: Date) {
+        guard let index = transactions.firstIndex(where: { $0.id == item.id }) else { return }
+        transactions[index].title = title
+        transactions[index].amount = amount
+        transactions[index].type = type
+        transactions[index].category = category
+        transactions[index].date = date
+        save()
+    }
+
     func delete(_ item: MoneyTransaction) {
         transactions.removeAll { $0.id == item.id }
         save()
